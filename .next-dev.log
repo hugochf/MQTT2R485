@@ -1,0 +1,550 @@
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /Users/chowhiufunghugo/package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /Users/chowhiufunghugo/Documents/StudioProjects/MQTT2R485/package-lock.json
+   * /Users/chowhiufunghugo/Documents/StudioProjects/package-lock.json
+
+   ▲ Next.js 15.5.2 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.50.126:3000
+
+ ✓ Starting...
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+ ✓ Ready in 797ms
+ ○ Compiling / ...
+ ✓ Compiled / in 2.4s
+ GET / 200 in 2625ms
+ GET / 200 in 60ms
+ ✓ Compiled /favicon.ico in 145ms
+ GET /apple-touch-icon-precomposed.png 404 in 198ms
+ GET /apple-touch-icon.png 404 in 41ms
+ GET /favicon.ico?favicon.0b3bf435.ico 200 in 385ms
+ ✓ Compiled in 312ms
+ ⨯ ./Documents/StudioProjects/MQTT2R485/src/app/page.tsx:4:1
+Export connect doesn't exist in target module
+[0m [90m 2 |[39m
+ [90m 3 |[39m [36mimport[39m { useCallback[33m,[39m useEffect[33m,[39m useMemo[33m,[39m useRef[33m,[39m useState } [36mfrom[39m [32m"react"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 4 |[39m [36mimport[39m { connect [36mas[39m mqttConnect[33m,[39m [33mMqttClient[39m } [36mfrom[39m [32m"mqtt"[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 5 |[39m
+ [90m 6 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mHome[39m() {
+ [90m 7 |[39m   [36mconst[39m [serverAddress[33m,[39m setServerAddress] [33m=[39m useState([32m"34.96.156.219:1883"[39m)[33m;[39m[0m
+
+The export connect was not found in module [project]/Documents/StudioProjects/MQTT2R485/node_modules/mqtt/dist/mqtt.esm.js [app-client] (ecmascript).
+Did you mean to import default?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./Documents/StudioProjects/MQTT2R485/src/app/page.tsx [Client Component Browser]
+    ./Documents/StudioProjects/MQTT2R485/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./Documents/StudioProjects/MQTT2R485/src/app/page.tsx [Client Component SSR]
+    ./Documents/StudioProjects/MQTT2R485/src/app/page.tsx [Server Component]
+
+
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 574ms
+ GET / 500 in 784ms
+ ✓ Compiled / in 12ms
+ GET / 200 in 224ms
+ ✓ Compiled in 32ms
+ ✓ Compiled in 32ms
+ GET / 200 in 102ms
+ GET / 200 in 29ms
+ ✓ Compiled in 18ms
+ GET / 200 in 220ms
+ ✓ Compiled /api/mqtt in 152ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 21474ms
+ ✓ Compiled in 47ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 25ms
+ GET / 200 in 220ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 99883ms
+ ✓ Compiled in 19ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 7737ms
+ GET / 200 in 227ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 135242ms
+ ✓ Compiled in 38ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 386346ms
+ ✓ Compiled in 60ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 7398785ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 90311ms
+ ✓ Compiled in 140ms
+ GET / 200 in 118ms
+ GET / 200 in 38ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 4012101ms
+ ✓ Compiled in 64ms
+ ✓ Compiled in 54ms
+ ✓ Compiled in 65ms
+ ✓ Compiled /api/mqtt/publish in 120ms
+ POST /api/mqtt/publish 200 in 635ms
+ POST /api/mqtt/publish 200 in 521ms
+ POST /api/mqtt/publish 200 in 510ms
+ POST /api/mqtt/publish 200 in 504ms
+ POST /api/mqtt/publish 200 in 507ms
+ POST /api/mqtt/publish 200 in 531ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 41306ms
+ GET / 200 in 238ms
+ POST /api/mqtt/publish 200 in 516ms
+ POST /api/mqtt/publish 200 in 530ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 271431ms
+ ✓ Compiled in 23ms
+ GET / 200 in 210ms
+ POST /api/mqtt/publish 200 in 529ms
+ GET / 200 in 106ms
+ GET / 200 in 51ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 416973ms
+ ✓ Compiled in 26ms
+ GET / 200 in 210ms
+ ✓ Compiled /api/crypto/encrypt in 77ms
+ POST /api/crypto/encrypt 200 in 305ms
+ POST /api/mqtt/publish 200 in 513ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 757436ms
+ GET / 200 in 99ms
+ ✓ Compiled in 61ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 690ms
+ GET / 200 in 264ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 1765ms
+ POST /api/crypto/encrypt 200 in 254ms
+ POST /api/mqtt/publish 200 in 719ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 386509ms
+ GET / 200 in 120ms
+ POST /api/crypto/encrypt 200 in 236ms
+ POST /api/mqtt/publish 200 in 645ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 140345ms
+ ✓ Compiled in 71ms
+ GET / 200 in 280ms
+ GET / 200 in 67ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 1216ms
+ POST /api/crypto/encrypt 200 in 240ms
+ POST /api/mqtt/publish 200 in 637ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 12213ms
+ GET / 200 in 53ms
+ POST /api/crypto/encrypt 200 in 231ms
+ POST /api/mqtt/publish 200 in 654ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 175767ms
+ ✓ Compiled in 49ms
+ GET / 200 in 262ms
+ POST /api/crypto/encrypt 200 in 246ms
+ POST /api/mqtt/publish 200 in 648ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 469476ms
+ ✓ Compiled in 69ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 87ms
+ GET / 200 in 305ms
+ POST /api/crypto/encrypt 200 in 241ms
+ POST /api/mqtt/publish 200 in 640ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 648ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 24888ms
+ GET / 200 in 65ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 90871ms
+ ✓ Compiled in 46ms
+ ✓ Compiled in 23ms
+ GET / 200 in 229ms
+ POST /api/crypto/encrypt 200 in 241ms
+ POST /api/mqtt/publish 200 in 680ms
+ POST /api/crypto/encrypt 200 in 241ms
+ POST /api/mqtt/publish 200 in 644ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 159436ms
+ ✓ Compiled in 46ms
+ ✓ Compiled in 32ms
+ GET / 200 in 225ms
+ POST /api/crypto/encrypt 200 in 241ms
+ POST /api/mqtt/publish 200 in 643ms
+ POST /api/crypto/encrypt 200 in 242ms
+ POST /api/mqtt/publish 200 in 652ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 112203ms
+ ✓ Compiled in 47ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 585ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 48ms
+ GET / 200 in 248ms
+ POST /api/crypto/encrypt 200 in 232ms
+ POST /api/mqtt/publish 200 in 640ms
+ POST /api/crypto/encrypt 200 in 241ms
+ POST /api/mqtt/publish 200 in 644ms
+ ✓ Compiled in 65ms
+ ✓ Compiled in 34ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 568155ms
+ ✓ Compiled / in 24ms
+ GET / 200 in 140ms
+ GET / 200 in 165ms
+ POST /api/crypto/encrypt 200 in 229ms
+ POST /api/mqtt/publish 200 in 658ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 649ms
+ POST /api/crypto/encrypt 200 in 230ms
+ POST /api/mqtt/publish 200 in 649ms
+ POST /api/crypto/encrypt 200 in 227ms
+ POST /api/mqtt/publish 200 in 637ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 82567ms
+ GET / 200 in 71ms
+ POST /api/crypto/encrypt 200 in 240ms
+ POST /api/mqtt/publish 200 in 641ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 650ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 185269ms
+ ✓ Compiled in 50ms
+ GET / 200 in 288ms
+ POST /api/crypto/encrypt 200 in 242ms
+ POST /api/mqtt/publish 200 in 640ms
+ POST /api/crypto/encrypt 200 in 223ms
+ POST /api/mqtt/publish 200 in 647ms
+ POST /api/crypto/encrypt 200 in 254ms
+ POST /api/mqtt/publish 200 in 644ms
+ POST /api/crypto/encrypt 200 in 243ms
+ POST /api/mqtt/publish 200 in 641ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 379870ms
+ ✓ Compiled in 54ms
+ GET / 200 in 266ms
+ POST /api/crypto/encrypt 200 in 228ms
+ POST /api/mqtt/publish 200 in 642ms
+ POST /api/crypto/encrypt 200 in 223ms
+ POST /api/mqtt/publish 200 in 643ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 272822ms
+ ✓ Compiled in 74ms
+ ✓ Compiled in 31ms
+ POST /api/crypto/encrypt 200 in 242ms
+ POST /api/mqtt/publish 200 in 649ms
+ POST /api/crypto/encrypt 200 in 221ms
+ POST /api/mqtt/publish 200 in 638ms
+ POST /api/crypto/encrypt 200 in 239ms
+ POST /api/mqtt/publish 200 in 647ms
+ POST /api/crypto/encrypt 200 in 231ms
+ POST /api/mqtt/publish 200 in 646ms
+ POST /api/crypto/encrypt 200 in 225ms
+ POST /api/mqtt/publish 200 in 643ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 82343ms
+ GET / 200 in 294ms
+ POST /api/crypto/encrypt 200 in 242ms
+ POST /api/mqtt/publish 200 in 643ms
+ POST /api/crypto/encrypt 200 in 225ms
+ POST /api/mqtt/publish 200 in 652ms
+ POST /api/crypto/encrypt 200 in 242ms
+ POST /api/mqtt/publish 200 in 653ms
+ POST /api/crypto/encrypt 200 in 242ms
+ POST /api/mqtt/publish 200 in 648ms
+ POST /api/crypto/encrypt 200 in 226ms
+ POST /api/mqtt/publish 200 in 637ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 650ms
+ POST /api/crypto/encrypt 200 in 229ms
+ POST /api/mqtt/publish 200 in 653ms
+ POST /api/crypto/encrypt 200 in 243ms
+ POST /api/mqtt/publish 200 in 654ms
+ POST /api/crypto/encrypt 200 in 240ms
+ POST /api/mqtt/publish 200 in 651ms
+ POST /api/crypto/encrypt 200 in 230ms
+ POST /api/mqtt/publish 200 in 643ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 386832ms
+ ✓ Compiled in 47ms
+ GET / 200 in 271ms
+ POST /api/crypto/encrypt 200 in 227ms
+ POST /api/mqtt/publish 200 in 653ms
+ POST /api/crypto/encrypt 200 in 240ms
+ POST /api/mqtt/publish 200 in 642ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 638ms
+ POST /api/crypto/encrypt 200 in 241ms
+ POST /api/mqtt/publish 200 in 642ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 644ms
+ POST /api/crypto/encrypt 200 in 240ms
+ POST /api/mqtt/publish 200 in 651ms
+ POST /api/crypto/encrypt 200 in 240ms
+ POST /api/mqtt/publish 200 in 645ms
+ POST /api/crypto/encrypt 200 in 225ms
+ POST /api/mqtt/publish 200 in 642ms
+ POST /api/crypto/encrypt 200 in 242ms
+ POST /api/mqtt/publish 200 in 645ms
+ POST /api/crypto/encrypt 200 in 228ms
+ POST /api/mqtt/publish 200 in 657ms
+ POST /api/crypto/encrypt 200 in 241ms
+ POST /api/mqtt/publish 200 in 649ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 123428ms
+ ✓ Compiled in 43ms
+ GET / 200 in 241ms
+ POST /api/crypto/encrypt 200 in 241ms
+ POST /api/mqtt/publish 200 in 646ms
+ POST /api/crypto/encrypt 200 in 239ms
+ POST /api/mqtt/publish 200 in 645ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 645ms
+ POST /api/crypto/encrypt 200 in 239ms
+ POST /api/mqtt/publish 200 in 642ms
+ POST /api/crypto/encrypt 200 in 226ms
+ POST /api/mqtt/publish 200 in 651ms
+ POST /api/crypto/encrypt 200 in 225ms
+ POST /api/mqtt/publish 200 in 638ms
+ POST /api/crypto/encrypt 200 in 231ms
+ POST /api/mqtt/publish 200 in 648ms
+ POST /api/crypto/encrypt 200 in 225ms
+ POST /api/mqtt/publish 200 in 653ms
+ POST /api/crypto/encrypt 200 in 223ms
+ POST /api/mqtt/publish 200 in 642ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 431818ms
+ ✓ Compiled in 55ms
+ GET / 200 in 337ms
+ POST /api/crypto/encrypt 200 in 225ms
+ POST /api/mqtt/publish 200 in 648ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 644ms
+ POST /api/crypto/encrypt 200 in 235ms
+ POST /api/mqtt/publish 200 in 647ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 643ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 636ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 179228ms
+ ✓ Compiled in 44ms
+ GET / 200 in 347ms
+ POST /api/crypto/encrypt 200 in 242ms
+ POST /api/mqtt/publish 200 in 650ms
+ POST /api/crypto/encrypt 200 in 240ms
+ POST /api/mqtt/publish 200 in 642ms
+ POST /api/crypto/encrypt 200 in 222ms
+ POST /api/mqtt/publish 200 in 636ms
+ POST /api/crypto/encrypt 200 in 238ms
+ POST /api/mqtt/publish 200 in 645ms
+ POST /api/crypto/encrypt 200 in 227ms
+ POST /api/mqtt/publish 200 in 650ms
+ POST /api/crypto/encrypt 200 in 221ms
+ POST /api/mqtt/publish 200 in 644ms
+ POST /api/crypto/encrypt 200 in 234ms
+ POST /api/mqtt/publish 200 in 648ms
+ POST /api/crypto/encrypt 200 in 226ms
+ POST /api/mqtt/publish 200 in 642ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 643ms
+ POST /api/crypto/encrypt 200 in 242ms
+ POST /api/mqtt/publish 200 in 637ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 643ms
+ POST /api/crypto/encrypt 200 in 234ms
+ POST /api/mqtt/publish 200 in 647ms
+ POST /api/crypto/encrypt 200 in 252ms
+ POST /api/mqtt/publish 200 in 656ms
+ POST /api/crypto/encrypt 200 in 226ms
+ POST /api/mqtt/publish 200 in 646ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 898582ms
+ ✓ Compiled in 56ms
+ ✓ Compiled in 76ms
+ GET / 200 in 279ms
+ POST /api/crypto/encrypt 200 in 240ms
+ POST /api/mqtt/publish 200 in 648ms
+ POST /api/crypto/encrypt 200 in 223ms
+ POST /api/mqtt/publish 200 in 649ms
+ POST /api/crypto/encrypt 200 in 231ms
+ POST /api/mqtt/publish 200 in 644ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 634ms
+ POST /api/crypto/encrypt 200 in 225ms
+ POST /api/mqtt/publish 200 in 649ms
+ POST /api/crypto/encrypt 200 in 240ms
+ POST /api/mqtt/publish 200 in 645ms
+ POST /api/crypto/encrypt 200 in 246ms
+ POST /api/mqtt/publish 200 in 666ms
+ POST /api/crypto/encrypt 200 in 229ms
+ POST /api/mqtt/publish 200 in 646ms
+ POST /api/crypto/encrypt 200 in 226ms
+ POST /api/mqtt/publish 200 in 641ms
+ POST /api/crypto/encrypt 200 in 240ms
+ POST /api/mqtt/publish 200 in 659ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 639ms
+ ✓ Compiled in 112ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 260822ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 63ms
+ ⨯ ReferenceError: Cannot access 'sendWrapperHex' before initialization
+    at Home (src/app/page.tsx:260:16)
+  258 |       setErrorMessage(e?.message || "Set clock failed");
+  259 |     }
+> 260 |   }, [meterId, sendWrapperHex, onReadParameters]);
+      |                ^
+  261 |
+  262 |   
+  263 | {
+  digest: '123736187'
+}
+ GET / 500 in 361ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 36ms
+ GET / 200 in 227ms
+ GET / 200 in 56ms
+ GET / 200 in 64ms
+ POST /api/crypto/encrypt 200 in 239ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 886ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 763ms
+ POST /api/crypto/encrypt 200 in 236ms
+ POST /api/mqtt/publish 200 in 952ms
+ POST /api/mqtt/publish 200 in 799ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 102601ms
+ ✓ Compiled in 61ms
+ GET / 200 in 347ms
+ POST /api/crypto/encrypt 200 in 240ms
+ POST /api/mqtt/publish 200 in 1009ms
+ POST /api/crypto/encrypt 200 in 235ms
+ POST /api/mqtt/publish 200 in 641ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 651ms
+ POST /api/crypto/encrypt 200 in 223ms
+ POST /api/mqtt/publish 200 in 637ms
+ POST /api/crypto/encrypt 200 in 221ms
+ POST /api/mqtt/publish 200 in 644ms
+ POST /api/crypto/encrypt 200 in 263ms
+ POST /api/mqtt/publish 200 in 643ms
+ POST /api/crypto/encrypt 200 in 243ms
+ POST /api/mqtt/publish 200 in 655ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 204763ms
+ ✓ Compiled in 65ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 1937ms
+ ✓ Compiled in 72ms
+ POST /api/crypto/encrypt 200 in 231ms
+ POST /api/mqtt/publish 200 in 650ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 642ms
+ POST /api/crypto/encrypt 200 in 239ms
+ POST /api/mqtt/publish 200 in 636ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 659ms
+ POST /api/crypto/encrypt 200 in 221ms
+ POST /api/mqtt/publish 200 in 644ms
+ POST /api/crypto/encrypt 200 in 235ms
+ POST /api/mqtt/publish 200 in 643ms
+ POST /api/crypto/encrypt 200 in 225ms
+ POST /api/mqtt/publish 200 in 642ms
+ POST /api/crypto/encrypt 200 in 222ms
+ POST /api/mqtt/publish 200 in 637ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 257397ms
+ ✓ Compiled in 59ms
+ POST /api/crypto/encrypt 200 in 261ms
+ POST /api/mqtt/publish 200 in 643ms
+ POST /api/crypto/encrypt 200 in 244ms
+ POST /api/mqtt/publish 200 in 648ms
+ POST /api/crypto/encrypt 200 in 229ms
+ POST /api/mqtt/publish 200 in 640ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 54371ms
+ ✓ Compiled in 62ms
+ ✓ Compiled in 40ms
+ ✓ Compiled in 63ms
+ GET / 200 in 317ms
+ POST /api/crypto/encrypt 200 in 230ms
+ POST /api/mqtt/publish 200 in 652ms
+ POST /api/crypto/encrypt 200 in 240ms
+ POST /api/mqtt/publish 200 in 638ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 171297ms
+ ✓ Compiled in 46ms
+ ✓ Compiled in 120ms
+ ✓ Compiled in 84ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 108ms
+ GET / 200 in 327ms
+ ✓ Compiled in 54ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 2303ms
+ POST /api/crypto/encrypt 200 in 244ms
+ POST /api/mqtt/publish 200 in 654ms
+ POST /api/crypto/encrypt 200 in 239ms
+ POST /api/mqtt/publish 200 in 640ms
+ POST /api/crypto/encrypt 200 in 226ms
+ POST /api/mqtt/publish 200 in 651ms
+ POST /api/crypto/encrypt 200 in 238ms
+ POST /api/mqtt/publish 200 in 647ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 25983ms
+ ✓ Compiled in 27ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 97ms
+ ⨯ ReferenceError: Cannot access 'sendWrapperHex' before initialization
+    at Home (src/app/page.tsx:276:16)
+  274 |       setIsSettingClock(false);
+  275 |     }
+> 276 |   }, [meterId, sendWrapperHex, onReadParameters]);
+      |                ^
+  277 |
+  278 |   const onSetSwitchOpen = useCallback(async () => {
+  279 |     if (!meterId) { setErrorMessage("Please enter meter ID"); return; } {
+  digest: '123736187'
+}
+ GET / 500 in 340ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 26ms
+ GET / 200 in 332ms
+ POST /api/crypto/encrypt 200 in 238ms
+ POST /api/mqtt/publish 200 in 631ms
+ POST /api/crypto/encrypt 200 in 225ms
+ POST /api/mqtt/publish 200 in 634ms
+ POST /api/crypto/encrypt 200 in 228ms
+ POST /api/mqtt/publish 200 in 644ms
+ POST /api/crypto/encrypt 200 in 223ms
+ POST /api/mqtt/publish 200 in 637ms
+ POST /api/crypto/encrypt 200 in 287ms
+ POST /api/mqtt/publish 200 in 653ms
+ POST /api/crypto/encrypt 200 in 229ms
+ POST /api/mqtt/publish 200 in 639ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 262936ms
+ ✓ Compiled in 86ms
+ ✓ Compiled in 105ms
+ ✓ Compiled in 65ms
+ ✓ Compiled in 37ms
+ GET / 200 in 293ms
+ POST /api/crypto/encrypt 200 in 238ms
+ POST /api/mqtt/publish 200 in 652ms
+ POST /api/crypto/encrypt 200 in 237ms
+ POST /api/mqtt/publish 200 in 639ms
+ POST /api/crypto/encrypt 200 in 224ms
+ POST /api/mqtt/publish 200 in 639ms
+ POST /api/crypto/encrypt 200 in 222ms
+ POST /api/mqtt/publish 200 in 639ms
+ POST /api/crypto/encrypt 200 in 231ms
+ POST /api/mqtt/publish 200 in 643ms
+ POST /api/crypto/encrypt 200 in 223ms
+ POST /api/mqtt/publish 200 in 642ms
+ POST /api/crypto/encrypt 200 in 221ms
+ POST /api/mqtt/publish 200 in 664ms
+ POST /api/crypto/encrypt 200 in 239ms
+ POST /api/mqtt/publish 200 in 641ms
+ POST /api/crypto/encrypt 200 in 221ms
+ POST /api/mqtt/publish 200 in 641ms
+ POST /api/crypto/encrypt 200 in 222ms
+ POST /api/mqtt/publish 200 in 639ms
+ POST /api/crypto/encrypt 200 in 237ms
+ POST /api/mqtt/publish 200 in 643ms
+ POST /api/crypto/encrypt 200 in 225ms
+ POST /api/mqtt/publish 200 in 640ms
+ POST /api/crypto/encrypt 200 in 220ms
+ POST /api/mqtt/publish 200 in 647ms
+ GET /api/mqtt?host=34.96.156.219&port=1883&meterId=J23P000054&protocolVersion=4 200 in 50222ms
+ GET / 200 in 66ms
+ POST /api/crypto/encrypt 200 in 237ms
+ POST /api/mqtt/publish 200 in 647ms
+ POST /api/crypto/encrypt 200 in 235ms
+ POST /api/mqtt/publish 200 in 641ms
+ POST /api/crypto/encrypt 200 in 243ms
+ POST /api/mqtt/publish 200 in 640ms
+ POST /api/crypto/encrypt 200 in 225ms
+ POST /api/mqtt/publish 200 in 641ms
+ POST /api/crypto/encrypt 200 in 245ms
+ POST /api/mqtt/publish 200 in 652ms
+ POST /api/crypto/encrypt 200 in 225ms
+ POST /api/mqtt/publish 200 in 648ms
+ POST /api/crypto/encrypt 200 in 242ms
+ POST /api/mqtt/publish 200 in 651ms
+ POST /api/crypto/encrypt 200 in 222ms
+ POST /api/mqtt/publish 200 in 642ms
+ POST /api/crypto/encrypt 200 in 234ms
+ POST /api/mqtt/publish 200 in 650ms
+ POST /api/crypto/encrypt 200 in 223ms
+ POST /api/mqtt/publish 200 in 651ms
+ POST /api/crypto/encrypt 200 in 234ms
+ POST /api/mqtt/publish 200 in 640ms

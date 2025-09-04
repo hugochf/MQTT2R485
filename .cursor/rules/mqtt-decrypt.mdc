@@ -1,0 +1,106 @@
+---
+globs: src/**/*.ts,src/**/*.tsx
+description: Decrypt all MQTT messages (AES-128-CBC, no padding) with key "000000" + meterId and IV "420#abA%,ZfE79@M" before displaying or further processing.
+---
+
+# MQTT Message Decryption Policy
+
+- All MQTT payloads are encrypted and MUST be decrypted before being displayed or processed.
+- Algorithm: AES-128-CBC with no padding (block-size aligned messages only).
+- Key derivation: key = UTF-8("000000" + meterId). This must be exactly 16 bytes. Meter IDs are expected to be 10 characters so the key length is 16.
+- IV: UTF-8("420#abA%,ZfE79@M").
+- Input payload format: hex string or `Uint8Array` bytes. Treat incoming MQTT payloads as raw bytes and convert to hex when needed.
+- Output format: decrypted message as hex string for logging/UI; pass along bytes or hex depending on consumer.
+
+Files to apply this policy:
+
+- [src/app/page.tsx](mdc:src/app/page.tsx):
+  - When connected via WebSocket directly from the browser, decrypt messages client-side using Web Crypto (SubtleCrypto) before appending to the UI log.
+  - Derive the key from the current `meterId` state as described.
+  - Replace showing the raw payload with the decrypted hex string (optionally include both raw and decrypted, but decrypted is mandatory).
+- [src/app/api/mqtt/route.ts](mdc:src/app/api/mqtt/route.ts):
+  - When using the SSE fallback, decrypt server-side using Node `crypto` before emitting events to the client.
+  - Emit `{ topic, decryptedHex }` as the data payload for `message` events (may include original hex as `rawHex` if helpful for debugging).
+
+Implementation references
+
+Node (used in API route):
+
+```ts
+import crypto from "crypto";
+
+const IV_STRING = "420#abA%,ZfE79@M";
+const textEncoder = new TextEncoder();
+
+function deriveKeyFromMeterId(meterId: string): Buffer {
+  const keyString = `000000${meterId}`;
+  if (keyString.length !== 16) {
+    throw new Error("Derived key must be 16 bytes; check meterId length");
+  }
+  return Buffer.from(keyString, "utf8");
+}
+
+function decryptAes128CbcNoPadding(
+  hexCiphertext: string,
+  keyUtf8: string,
+  ivUtf8: string
+): string {
+  const key = Buffer.from(keyUtf8, "utf8");
+  const iv = Buffer.from(ivUtf8, "utf8");
+  const decipher = crypto.createDecipheriv("aes-128-cbc", key, iv);
+  decipher.setAutoPadding(false);
+  const ciphertext = Buffer.from(hexCiphertext, "hex");
+  const decrypted = Buffer.concat([
+    decipher.update(ciphertext),
+    decipher.final(),
+  ]);
+  return decrypted.toString("hex");
+}
+```
+
+Browser (used in page component with direct WS):
+
+```ts
+const IV_STRING = "420#abA%,ZfE79@M";
+
+async function importAesKeyFromMeterId(meterId: string): Promise<CryptoKey> {
+  const keyString = `000000${meterId}`;
+  if (keyString.length !== 16) throw new Error("Derived key must be 16 bytes");
+  const keyBytes = new TextEncoder().encode(keyString);
+  return crypto.subtle.importKey(
+    "raw",
+    keyBytes,
+    { name: "AES-CBC", length: 128 },
+    false,
+    ["encrypt", "decrypt"]
+  );
+}
+
+async function decryptHexAesCbcNoPadding(
+  hexCiphertext: string,
+  cryptoKey: CryptoKey
+): Promise<string> {
+  const ivBytes = new TextEncoder().encode(IV_STRING);
+  const ctBytes = Uint8Array.from(
+    hexCiphertext.match(/.{1,2}/g)!.map((b) => parseInt(b, 16))
+  );
+  const pt = await crypto.subtle.decrypt(
+    { name: "AES-CBC", iv: ivBytes },
+    cryptoKey,
+    ctBytes
+  );
+  const ptBytes = new Uint8Array(pt);
+  return Array.from(ptBytes)
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+```
+
+Additional guidance
+
+- Messages must be a multiple of 16 bytes; if not, treat as malformed or buffer until complete depending on protocol rules.
+- Do not enable automatic padding. Always set no-padding behavior (Node: `decipher.setAutoPadding(false)`).
+- Keep decryption logic isolated and reusable.
+- Unit test with the provided sample:
+  - Cipher: `6d5c9d8bb016c12afc8bbaf8dd5fe7e1`
+  - Plain: `2a004a239000362f0200000000000000`
