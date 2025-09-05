@@ -51,8 +51,9 @@ export async function POST(req: Request): Promise<Response> {
     cipher.setAutoPadding(false);
     const ct = Buffer.concat([cipher.update(Buffer.from(paddedHex, "hex")), cipher.final()]);
     return new Response(JSON.stringify({ encryptedHex: ct.toString("hex") }), { status: 200 });
-  } catch (err: any) {
-    return new Response(JSON.stringify({ error: err?.message || String(err) }), { status: 500 });
+  } catch (err: unknown) {
+    const message = (err instanceof Error) ? err.message : String(err);
+    return new Response(JSON.stringify({ error: message }), { status: 500 });
   }
 }
 

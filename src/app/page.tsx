@@ -300,13 +300,14 @@ export default function Home() {
       startActionTimer("setClock", "Set time");
       await sendWrapperHex(wrapperHex);
       await onReadParameters();
-    } catch (e: any) {
-      setErrorMessage(e?.message || "Set clock failed");
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : String(e);
+      setErrorMessage(message || "Set clock failed");
     } finally {
       clearActionTimer("setClock");
       setIsSettingClock(false);
     }
-  }, [meterId]);
+  }, [meterId, slaveAddrHex]);
 
   const onSetSwitchOpen = useCallback(async () => {
     if (!meterId) { setErrorMessage("Please enter meter ID"); return; }
@@ -317,13 +318,14 @@ export default function Home() {
       startActionTimer("switchOpen", "Open switch");
       await sendWrapperHex(wrapperHex);
       await onReadParameters();
-    } catch (e: any) {
-      setErrorMessage(e?.message || "Set switch open failed");
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : String(e);
+      setErrorMessage(message || "Set switch open failed");
     } finally {
       clearActionTimer("switchOpen");
       setIsSwitchOpenBusy(false);
     }
-  }, [meterId]);
+  }, [meterId, slaveAddrHex]);
 
   const onSetSwitchClose = useCallback(async () => {
     if (!meterId) { setErrorMessage("Please enter meter ID"); return; }
@@ -334,13 +336,14 @@ export default function Home() {
       startActionTimer("switchClose", "Close switch");
       await sendWrapperHex(wrapperHex);
       await onReadParameters();
-    } catch (e: any) {
-      setErrorMessage(e?.message || "Set switch close failed");
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : String(e);
+      setErrorMessage(message || "Set switch close failed");
     } finally {
       clearActionTimer("switchClose");
       setIsSwitchCloseBusy(false);
     }
-  }, [meterId]);
+  }, [meterId, slaveAddrHex]);
 
   
 
@@ -360,8 +363,9 @@ export default function Home() {
             ]);
           }
         });
-      } catch (e: any) {
-        setErrorMessage(e?.message || "Publish failed");
+      } catch (e: unknown) {
+        const message = e instanceof Error ? e.message : String(e);
+        setErrorMessage(message || "Publish failed");
       }
     } else {
       // TCP via server publish API
@@ -399,8 +403,9 @@ export default function Home() {
       }
       const { encryptedHex } = await encRes.json();
       await publishEncrypted(encryptedHex, wrapperHex);
-    } catch (e: any) {
-      setErrorMessage(e?.message || "Build/Send failed");
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : String(e);
+      setErrorMessage(message || "Build/Send failed");
     }
   }, [meterId, publishEncrypted]);
 
@@ -415,7 +420,7 @@ export default function Home() {
       clearActionTimer("readBase");
       setIsReadingBase(false);
     }
-  }, [meterId, sendWrapperHex]);
+  }, [meterId, sendWrapperHex, slaveAddrHex]);
 
   const onSendReadExtended = useCallback(async () => {
     if (!meterId) { setErrorMessage("Please enter meter ID"); return; }
@@ -428,7 +433,7 @@ export default function Home() {
       clearActionTimer("readExt");
       setIsReadingExt(false);
     }
-  }, [meterId, sendWrapperHex]);
+  }, [meterId, sendWrapperHex, slaveAddrHex]);
 
   const onReadParameters = useCallback(async () => {
     if (!meterId) { setErrorMessage("Please enter meter ID"); return; }
@@ -444,7 +449,7 @@ export default function Home() {
       clearActionTimer("readParams");
       setIsReadingParams(false);
     }
-  }, [meterId, sendWrapperHex]);
+  }, [meterId, sendWrapperHex, slaveAddrHex]);
 
   const onSetUnitAddress = useCallback(async () => {
     if (!meterId) { setErrorMessage("Please enter meter ID"); return; }
@@ -465,7 +470,7 @@ export default function Home() {
       clearActionTimer("writeUnitAddr");
       setIsSettingUnitAddr(false);
     }
-  }, [meterId, unitAddrInput, sendWrapperHex, onReadParameters]);
+  }, [meterId, unitAddrInput, sendWrapperHex, onReadParameters, slaveAddrHex]);
 
   const parseAndSetRegisters = useCallback((topicStr: string, decryptedHex: string) => {
     try {

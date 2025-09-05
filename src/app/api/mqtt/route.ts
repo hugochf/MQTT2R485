@@ -78,13 +78,14 @@ export async function GET(req: Request): Promise<Response> {
         try {
           const rawHex = Buffer.isBuffer(payload)
             ? payload.toString("hex")
-            : Buffer.from(payload as any).toString("hex");
+            : Buffer.from(payload as Buffer).toString("hex");
           const key = deriveKeyFromMeterId(meterId);
           const iv = Buffer.from(IV_STRING, "utf8");
           const decryptedHex = decryptAes128CbcNoPadding(rawHex, key, iv);
           send(null, { topic: msgTopic, decryptedHex, rawHex });
-        } catch (err: any) {
-          send("error", { error: `Decrypt error: ${err?.message || String(err)}` });
+        } catch (err: unknown) {
+          const message = (err instanceof Error) ? err.message : String(err);
+          send("error", { error: `Decrypt error: ${message}` });
         }
       });
 
@@ -102,7 +103,7 @@ export async function GET(req: Request): Promise<Response> {
       };
 
       // Close when client disconnects
-      const signal: AbortSignal | undefined = (globalThis as any).request?.signal ?? (req as any).signal;
+      const signal: AbortSignal | undefined = (req as unknown as { signal?: AbortSignal }).signal;
       if (signal) {
         if (signal.aborted) abort();
         signal.addEventListener("abort", abort);
